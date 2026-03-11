@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sudarshan Sanchari — Cycling Nomad | Storyteller | Changemaker</title>
+<meta name="description" content="Sudarshan Sanchari — A cycling nomad who has pedalled 57,000 km across 9 countries, documenting stories and building hope through the Sudarshan Sanchari Foundation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0A0806;
+  --charcoal: #14100C;
+  --bark: #1E1710;
+  --amber: #D4880E;
+  --amber-light: #F0A830;
+  --rust: #C05028;
+  --parchment: #F0E8D8;
+  --parchment-dim: rgba(240,232,216,0.55);
+  --parchment-ghost: rgba(240,232,216,0.15);
+  --white: #FDFAF5;
+  --olive: #5A6B30;
+  --sky: #7A9EAE;
+  --muted: rgba(240,232,216,0.4);
+  --border: rgba(240,232,216,0.1);
+  --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Outfit',sans-serif;background:var(--ink);color:var(--parchment);overflow-x:hidden;cursor:none}
+
+/* CUSTOM CURSOR */
+.cursor{position:fixed;width:10px;height:10px;background:var(--amber);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width 0.2s,height 0.2s,opacity 0.2s;mix-blend-mode:difference}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1px solid var(--amber);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.12s ease;opacity:0.6}
+body:hover .cursor{opacity:1}
+a:hover ~ .cursor,.btn:hover ~ .cursor{width:20px;height:20px}
+
+/* ── LOADING ── */
+#loader{position:fixed;inset:0;background:var(--ink);z-index:10000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.5rem;transition:opacity 0.6s,visibility 0.6s}
+#loader.hidden{opacity:0;visibility:hidden}
+.loader-icon{font-size:2.5rem;animation:spin 2s linear infinite}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.loader-text{font-family:'Courier Prime',monospace;font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--amber);opacity:0.7}
+
+/* ── GRAIN OVERLAY ── */
+body::before{content:'';position:fixed;inset:0;background-image:var(--grain);pointer-events:none;z-index:9000;opacity:0.6}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.5rem 5%;display:flex;align-items:center;justify-content:space-between;transition:background 0.4s,padding 0.3s,backdrop-filter 0.4s}
+nav.scrolled{background:rgba(10,8,6,0.93);backdrop-filter:blur(20px);padding:1rem 5%;border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:var(--white);text-decoration:none;letter-spacing:0.05em}
+.nav-logo span{color:var(--amber)}
+.nav-links{display:flex;gap:2.5rem;list-style:none;align-items:center}
+.nav-links a{font-size:0.78rem;font-weight:400;color:var(--muted);text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--parchment)}
+.nav-support{background:var(--amber);color:var(--ink) !important;padding:0.5rem 1.4rem;font-weight:600 !important;transition:background 0.2s !important;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
+.nav-support:hover{background:var(--amber-light) !important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:101}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--parchment);transition:0.3s}
+
+/* ── HERO ── */
+#hero{position:relative;height:100vh;min-height:700px;display:flex;align-items:flex-end;overflow:hidden}
+.hero-img{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=1920&q=85&fit=crop');background-size:cover;background-position:center 40%;transform:scale(1.08);animation:heroZoom 12s ease-out forwards}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,8,6,1) 0%,rgba(10,8,6,0.7) 40%,rgba(10,8,6,0.2) 70%,transparent 100%)}
+.hero-overlay-left{position:absolute;inset:0;background:linear-gradient(to right,rgba(10,8,6,0.8) 0%,transparent 60%)}
+.hero-content{position:relative;z-index:2;padding:0 5% 8vh;max-width:900px;animation:heroIn 1.2s 0.5s both}
+@keyframes heroIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.hero-eyebrow{display:flex;align-items:center;gap:0.8rem;font-family:'Courier Prime',monospace;font-size:0.72rem;color:var(--amber);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:1.5rem}
+.hero-line{width:40px;height:1px;background:var(--amber)}
+.hero-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,7vw,7.5rem);line-height:0.92;font-weight:300;letter-spacing:-0.02em;margin-bottom:2rem}
+.hero-h1 em{font-style:italic;color:var(--amber)}
+.hero-h1 strong{font-weight:700;display:block}
+.hero-sub{font-size:1.05rem;color:var(--parchment-dim);line-height:1.75;max-width:520px;font-weight:300;margin-bottom:3rem}
+.hero-actions{display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
+.btn-amber{display:inline-flex;align-items:center;gap:0.6rem;background:var(--amber);color:var(--ink);padding:0.9rem 2.2rem;font-weight:600;font-size:0.85rem;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));transition:background 0.2s,transform 0.2s}
+.btn-amber:hover{background:var(--amber-light);transform:translateY(-2px)}
+.btn-outline{display:inline-flex;align-items:center;gap:0.6rem;color:var(--parchment);border-bottom:1px solid var(--amber);padding-bottom:2px;font-size:0.85rem;letter-spacing:0.06em;text-decoration:none;transition:color 0.2s}
+.btn-outline:hover{color:var(--amber)}
+.hero-stats{position:absolute;right:5%;bottom:8vh;z-index:2;display:flex;flex-direction:column;gap:1.5rem;text-align:right;animation:heroIn 1.2s 0.8s both}
+.hstat-num{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;line-height:1;color:var(--white)}
+.hstat-label{font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted)}
+.hero-scroll{position:absolute;left:5%;bottom:3rem;z-index:2;display:flex;align-items:center;gap:0.8rem;font-family:'Courier Prime',monospace;font-size:0.65rem;letter-spacing:0.15em;color:var(--muted);text-transform:uppercase;animation:bounce 2s 2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.hero-scroll-arrow{font-size:1rem;color:var(--amber)}
+
+/* ── STATS STRIP ── */
+.stats-strip{background:var(--amber);display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden}
+.strip-item{padding:1.8rem 2rem;text-align:center;border-right:1px solid rgba(10,8,6,0.15);transition:background 0.2s}
+.strip-item:last-child{border-right:none}
+.strip-item:hover{background:var(--amber-light)}
+.snum{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:700;color:var(--ink);line-height:1}
+.slabel{font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:rgba(10,8,6,0.6);margin-top:0.3rem}
+
+/* ── SHARED ── */
+.section-label{font-family:'Courier Prime',monospace;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--amber);display:flex;align-items:center;gap:0.7rem;margin-bottom:1rem}
+.section-label::before{content:'';width:28px;height:1px;background:var(--amber);display:block}
+.section-h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,4rem);font-weight:300;line-height:1.05;letter-spacing:-0.02em;color:var(--white)}
+.section-h2 em{font-style:italic;color:var(--amber)}
+.section-h2 strong{font-weight:700}
+.section-lead{font-size:1.05rem;color:var(--parchment-dim);line-height:1.8;font-weight:300;max-width:580px}
+
+/* ── ABOUT ── */
+#about{padding:8rem 5%;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
+.about-img-stack{position:relative;height:580px}
+.aimg-main{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1502904550040-7534597429ae?w=700&q=85&fit=crop');background-size:cover;background-position:center;clip-path:polygon(0 0,90% 0,100% 5%,100% 100%,10% 100%,0 95%)}
+.aimg-float{position:absolute;bottom:-30px;right:-30px;width:200px;height:250px;background-image:url('https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=400&q=85&fit=crop');background-size:cover;background-position:center;border:3px solid var(--ink);clip-path:polygon(0 0,95% 0,100% 5%,100% 100%,5% 100%,0 95%)}
+.aimg-badge{position:absolute;top:30px;left:-20px;background:var(--amber);color:var(--ink);padding:0.8rem 1.2rem;font-family:'Courier Prime',monospace;font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;clip-path:polygon(0 0,90% 0,100% 50%,90% 100%,0 100%);padding-right:1.8rem}
+.about-right{padding-top:1rem}
+.about-body{color:var(--parchment-dim);line-height:1.85;font-size:1rem;font-weight:300}
+.about-body p{margin-bottom:1.4rem}
+.about-highlight{background:var(--bark);border-left:2px solid var(--amber);padding:1.2rem 1.5rem;margin:2rem 0;font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-style:italic;color:var(--parchment);line-height:1.5}
+.timeline{display:flex;flex-direction:column;gap:0;margin-top:2.5rem;position:relative}
+.timeline::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:1px;background:var(--border)}
+.tl-item{padding:0 0 2rem 1.8rem;position:relative}
+.tl-item::before{content:'';position:absolute;left:-4px;top:6px;width:9px;height:9px;background:var(--amber);border-radius:50%}
+.tl-year{font-family:'Courier Prime',monospace;font-size:0.65rem;color:var(--amber);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.3rem}
+.tl-title{font-weight:600;font-size:0.95rem;color:var(--parchment);margin-bottom:0.3rem}
+.tl-text{font-size:0.84rem;color:var(--muted);line-height:1.6}
+
+/* ── COUNTRY EXPLORER ── */
+#countries{padding:6rem 5%;background:var(--charcoal);position:relative;overflow:hidden}
+#countries::before{content:'Click a flag — enter that world';position:absolute;right:4%;top:3rem;font-family:'Cormorant Garamond',serif;font-size:5rem;font-weight:300;font-style:italic;opacity:0.04;white-space:nowrap;pointer-events:none;color:var(--parchment)}
+.countries-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;gap:2rem;flex-wrap:wrap}
+.country-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.country-card{background:var(--bark);padding:2.5rem 2rem;display:flex;flex-direction:column;gap:1rem;cursor:pointer;transition:background 0.3s;position:relative;overflow:hidden}
+.country-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform 0.3s}
+.country-card:hover,.country-card.active{background:rgba(212,136,14,0.08)}
+.country-card:hover::after,.country-card.active::after{transform:scaleX(1)}
+.cc-flag{font-size:3rem;line-height:1}
+.cc-name{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;color:var(--white);line-height:1}
+.cc-sub{font-size:0.78rem;color:var(--muted);letter-spacing:0.06em}
+.cc-count{position:absolute;top:1.5rem;right:1.5rem;font-family:'Courier Prime',monospace;font-size:0.65rem;color:var(--amber);letter-spacing:0.1em}
+.cc-arrow{font-size:1.2rem;color:var(--amber);opacity:0;transform:translateX(-8px);transition:opacity 0.2s,transform 0.2s}
+.country-card:hover .cc-arrow,.country-card.active .cc-arrow{opacity:1;transform:translateX(0)}
+.country-all{background:var(--ink);cursor:pointer;align-items:center;justify-content:center;text-align:center}
+.country-all .cc-name{font-size:1.2rem;color:var(--amber)}
+
+/* ── BLOG ── */
+#blog{padding:6rem 5%}
+.blog-layout{display:grid;grid-template-columns:1fr 320px;gap:4rem;align-items:start;margin-top:3rem}
+.blog-header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem}
+.blog-filter-tabs{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.filter-tab{font-family:'Courier Prime',monospace;font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.4rem 1rem;border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:all 0.2s;background:transparent}
+.filter-tab:hover{border-color:var(--amber);color:var(--amber)}
+.filter-tab.active{background:var(--amber);color:var(--ink);border-color:var(--amber);font-weight:700}
+.blog-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5px;background:var(--border)}
+.blog-post{background:var(--charcoal);cursor:pointer;overflow:hidden;transition:background 0.3s;position:relative}
+.blog-post:hover{background:var(--bark)}
+.blog-post.featured{grid-column:span 2}
+.bp-img{height:220px;background-size:cover;background-position:center;position:relative;overflow:hidden}
+.blog-post.featured .bp-img{height:380px}
+.bp-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 30%,rgba(10,8,6,0.9))}
+.bp-cat{position:absolute;bottom:1.2rem;left:1.5rem;z-index:1;font-family:'Courier Prime',monospace;font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--amber);background:rgba(10,8,6,0.7);padding:0.3rem 0.7rem}
+.bp-body{padding:1.5rem}
+.bp-country-flag{font-size:1rem;margin-bottom:0.5rem}
+.bp-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:var(--white);line-height:1.3;margin-bottom:0.8rem}
+.blog-post.featured .bp-title{font-size:1.7rem}
+.bp-excerpt{font-size:0.84rem;color:var(--muted);line-height:1.7;margin-bottom:1.2rem}
+.bp-meta{display:flex;justify-content:space-between;align-items:center}
+.bp-date{font-family:'Courier Prime',monospace;font-size:0.65rem;color:var(--muted);letter-spacing:0.08em}
+.bp-read{font-size:0.78rem;color:var(--amber);display:flex;align-items:center;gap:0.4rem;transition:gap 0.2s}
+.bp-read:hover{gap:0.7rem}
+.blog-post[data-country]{transition:opacity 0.3s,transform 0.3s}
+.blog-post.hidden{opacity:0;pointer-events:none;position:absolute;visibility:hidden}
+
+/* ── BLOG SIDEBAR ── */
+.blog-sidebar{position:sticky;top:100px}
+.sidebar-section{margin-bottom:2.5rem}
+.sidebar-title{font-family:'Courier Prime',monospace;font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--amber);margin-bottom:1.2rem;padding-bottom:0.6rem;border-bottom:1px solid var(--border)}
+
+/* CALENDAR */
+.cal-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.cal-month{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--white)}
+.cal-btn{background:none;border:1px solid var(--border);color:var(--muted);padding:0.3rem 0.6rem;cursor:pointer;font-size:0.8rem;transition:border-color 0.2s,color 0.2s}
+.cal-btn:hover{border-color:var(--amber);color:var(--amber)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cal-day-label{font-family:'Courier Prime',monospace;font-size:0.58rem;text-align:center;color:var(--muted);letter-spacing:0.05em;padding:0.3rem 0;text-transform:uppercase}
+.cal-day{font-size:0.78rem;text-align:center;padding:0.4rem 0.2rem;cursor:default;color:var(--muted);border-radius:2px;transition:all 0.15s;position:relative}
+.cal-day.has-post{color:var(--amber);cursor:pointer;font-weight:600}
+.cal-day.has-post::after{content:'';position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:3px;height:3px;background:var(--amber);border-radius:50%}
+.cal-day.has-post:hover{background:rgba(212,136,14,0.15)}
+.cal-day.active-date{background:var(--amber);color:var(--ink) !important;border-radius:2px}
+.cal-day.empty{color:transparent;cursor:default}
+.cal-day.today{outline:1px solid var(--amber)}
+
+/* SUBSCRIBE SIDEBAR */
+.subscribe-mini{background:var(--bark);padding:1.5rem;border-left:2px solid var(--amber)}
+.subscribe-mini p{font-size:0.82rem;color:var(--muted);line-height:1.65;margin-bottom:1rem}
+.sub-input-row{display:flex;gap:0;flex-direction:column;gap:0.6rem}
+.sub-input{background:var(--charcoal);border:1px solid var(--border);color:var(--parchment);padding:0.65rem 0.9rem;font-size:0.85rem;font-family:'Outfit',sans-serif;width:100%;transition:border-color 0.2s}
+.sub-input:focus{outline:none;border-color:var(--amber)}
+.sub-btn{background:var(--amber);color:var(--ink);border:none;padding:0.65rem 1rem;font-weight:700;font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;width:100%;transition:background 0.2s}
+.sub-btn:hover{background:var(--amber-light)}
+
+/* ── FOUNDATION ── */
+#foundation{padding:8rem 5%;background:var(--charcoal);position:relative;overflow:hidden}
+.found-bg{position:absolute;right:0;top:0;bottom:0;width:45%;background-image:url('https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&q=80&fit=crop');background-size:cover;background-position:center;opacity:0.25}
+.found-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,var(--charcoal) 0%,transparent 40%)}
+.found-content{position:relative;z-index:2;max-width:700px}
+.found-initiatives{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-top:3rem}
+.fi{background:var(--bark);padding:2rem;transition:background 0.2s}
+.fi:hover{background:rgba(212,136,14,0.06)}
+.fi-icon{font-size:2rem;margin-bottom:1rem}
+.fi-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--white);margin-bottom:0.6rem}
+.fi-text{font-size:0.84rem;color:var(--muted);line-height:1.7}
+.found-mission{margin-top:3rem;background:rgba(212,136,14,0.08);border:1px solid rgba(212,136,14,0.2);padding:2rem;position:relative}
+.found-mission::before{content:'"';position:absolute;top:-1rem;left:1.5rem;font-family:'Cormorant Garamond',serif;font-size:5rem;color:var(--amber);opacity:0.3;line-height:1}
+.found-mission p{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-style:italic;color:var(--parchment);line-height:1.6}
+.found-cta{margin-top:2.5rem;display:flex;gap:1rem;flex-wrap:wrap}
+.impact-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-top:4rem}
+.in-item{background:var(--ink);padding:2rem 1.5rem;text-align:center}
+.in-num{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:700;color:var(--amber);line-height:1}
+.in-label{font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-top:0.4rem;line-height:1.4}
+.trust-reg{margin-top:1rem;font-family:'Courier Prime',monospace;font-size:0.65rem;color:var(--muted);letter-spacing:0.08em}
+
+/* ── GALLERY ── */
+#gallery{padding:6rem 5%;background:var(--ink)}
+.gallery-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2rem;flex-wrap:wrap;gap:1rem}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:280px 280px;gap:3px}
+.gitem{overflow:hidden;cursor:pointer;position:relative;background:var(--bark)}
+.gitem:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gitem:nth-child(4){grid-row:span 2}
+.gimg{width:100%;height:100%;object-fit:cover;transition:transform 0.6s}
+.gitem:hover .gimg{transform:scale(1.06)}
+.goverlay{position:absolute;inset:0;background:rgba(10,8,6,0.5);opacity:0;transition:opacity 0.3s;display:flex;align-items:center;justify-content:center}
+.gitem:hover .goverlay{opacity:1}
+.goverlay-icon{font-size:2rem;color:var(--amber)}
+.g-caption{position:absolute;bottom:0;left:0;right:0;padding:1rem;background:linear-gradient(transparent,rgba(10,8,6,0.9));transform:translateY(100%);transition:transform 0.3s}
+.gitem:hover .g-caption{transform:translateY(0)}
+.g-caption-text{font-size:0.78rem;color:var(--parchment);font-weight:500}
+
+/* ── YOUTUBE ── */
+#media{padding:6rem 5%;background:var(--charcoal)}
+.media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:3rem}
+.vid-card{background:var(--bark);overflow:hidden;cursor:pointer;transition:background 0.2s}
+.vid-card:hover{background:rgba(212,136,14,0.06)}
+.vid-thumb{height:180px;position:relative;overflow:hidden}
+.vid-thumb img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s}
+.vid-card:hover .vid-thumb img{transform:scale(1.05)}
+.vid-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,8,6,0.4);transition:background 0.2s}
+.vid-card:hover .vid-play{background:rgba(10,8,6,0.2)}
+.play-circle{width:56px;height:56px;background:rgba(212,136,14,0.9);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;padding-left:4px;transition:transform 0.2s,background 0.2s}
+.vid-card:hover .play-circle{transform:scale(1.1);background:var(--amber)}
+.vid-body{padding:1.2rem 1.4rem}
+.vid-ep{font-family:'Courier Prime',monospace;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--amber);margin-bottom:0.4rem}
+.vid-title{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:var(--white);line-height:1.4}
+
+/* ── SUBSCRIBE ── */
+#subscribe{padding:8rem 5%;background:var(--ink);position:relative;overflow:hidden}
+#subscribe::before{content:'';position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1480497490787-505ec076689f?w=1600&q=60&fit=crop');background-size:cover;background-position:center;opacity:0.08}
+.sub-inner{position:relative;z-index:2;max-width:700px;margin:0 auto;text-align:center}
+.sub-inner .section-label{justify-content:center}
+.sub-inner .section-label::before{display:none}
+.sub-form{display:flex;gap:0;margin-top:2.5rem;max-width:500px;margin-left:auto;margin-right:auto}
+.sub-form-input{flex:1;background:rgba(240,232,216,0.06);border:1px solid var(--border);border-right:none;color:var(--parchment);padding:1rem 1.4rem;font-family:'Outfit',sans-serif;font-size:0.95rem;transition:border-color 0.2s}
+.sub-form-input:focus{outline:none;border-color:var(--amber)}
+.sub-form-btn{background:var(--amber);color:var(--ink);border:none;padding:1rem 2rem;font-weight:700;font-size:0.82rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:background 0.2s;white-space:nowrap}
+.sub-form-btn:hover{background:var(--amber-light)}
+.sub-perks{display:flex;justify-content:center;gap:2.5rem;margin-top:2rem;flex-wrap:wrap}
+.sub-perk{display:flex;align-items:center;gap:0.5rem;font-size:0.8rem;color:var(--muted)}
+.sub-perk-icon{color:var(--amber)}
+
+/* ── TESTIMONIALS ── */
+#testimonials{padding:6rem 5%;background:var(--bark)}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:3rem}
+.tcard{background:var(--charcoal);padding:2rem;position:relative}
+.tcard::before{content:'"';position:absolute;top:1rem;right:1.5rem;font-family:'Cormorant Garamond',serif;font-size:4rem;color:var(--amber);opacity:0.2;line-height:1}
+.tcard-text{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;color:var(--parchment);line-height:1.7;margin-bottom:1.5rem}
+.tcard-author{display:flex;align-items:center;gap:0.8rem}
+.tcard-avatar{width:36px;height:36px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700;color:var(--ink);font-family:'Cormorant Garamond',serif}
+.tcard-name{font-size:0.82rem;font-weight:600;color:var(--white)}
+.tcard-loc{font-size:0.72rem;color:var(--muted)}
+
+/* ── CONNECT ── */
+#connect{padding:6rem 5%;background:var(--charcoal)}
+.social-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);margin-top:3rem;max-width:700px}
+.scard{padding:2.5rem;text-decoration:none;display:flex;align-items:center;gap:1.5rem;transition:background 0.2s;position:relative;overflow:hidden}
+.scard-insta{background:linear-gradient(135deg,#3A1059,#9A1A4A,#C85020)}
+.scard-fb{background:#0F3480}
+.scard-yt{background:#8A0808}
+.scard-tw{background:#0A2A4A}
+.scard:hover{filter:brightness(1.15)}
+.scard-icon{font-size:2.2rem;flex-shrink:0}
+.scard-name{font-weight:700;font-size:1rem;color:white;margin-bottom:0.2rem}
+.scard-handle{font-size:0.8rem;opacity:0.7;color:white}
+.scard-count{margin-left:auto;text-align:right;flex-shrink:0}
+.scard-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:white;line-height:1}
+.scard-clabel{font-size:0.65rem;opacity:0.6;color:white;text-transform:uppercase;letter-spacing:0.08em}
+
+/* ── CONTACT ── */
+#contact{padding:8rem 5%;background:var(--ink);display:grid;grid-template-columns:1fr 1fr;gap:6rem}
+.contact-left{}
+.contact-info-list{display:flex;flex-direction:column;gap:1.5rem;margin-top:2.5rem}
+.ci{display:flex;align-items:flex-start;gap:1.2rem}
+.ci-icon{width:44px;height:44px;background:rgba(212,136,14,0.1);border:1px solid rgba(212,136,14,0.2);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.ci-label{font-family:'Courier Prime',monospace;font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--amber);margin-bottom:0.3rem}
+.ci-value{font-size:0.92rem;color:var(--parchment);line-height:1.5}
+.contact-right{}
+.contact-form{display:flex;flex-direction:column;gap:1.2rem;margin-top:2.5rem}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.cf-group{display:flex;flex-direction:column;gap:0.4rem}
+.cf-label{font-family:'Courier Prime',monospace;font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--amber)}
+.cf-input,.cf-textarea{background:rgba(240,232,216,0.04);border:1px solid var(--border);color:var(--parchment);padding:0.85rem 1rem;font-family:'Outfit',sans-serif;font-size:0.9rem;transition:border-color 0.2s;width:100%}
+.cf-input:focus,.cf-textarea:focus{outline:none;border-color:var(--amber)}
+.cf-textarea{min-height:130px;resize:vertical}
+.cf-submit{background:var(--amber);color:var(--ink);border:none;padding:1rem 2.5rem;font-weight:700;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;align-self:flex-start;transition:all 0.2s;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+.cf-submit:hover{background:var(--amber-light);transform:translateY(-2px)}
+
+/* ── FOOTER ── */
+footer{background:var(--charcoal);padding:5rem 5% 2.5rem;border-top:1px solid var(--border)}
+.footer-grid{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:4rem;margin-bottom:4rem}
+.footer-brand{}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;color:var(--white);margin-bottom:1rem;letter-spacing:0.04em}
+.footer-logo span{color:var(--amber)}
+.footer-tagline{font-size:0.875rem;color:var(--muted);line-height:1.75;max-width:300px;font-weight:300}
+.footer-trust{margin-top:1.5rem;display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap}
+.trust-badge{font-family:'Courier Prime',monospace;font-size:0.6rem;letter-spacing:0.08em;background:rgba(212,136,14,0.1);border:1px solid rgba(212,136,14,0.2);color:var(--amber);padding:0.3rem 0.7rem;text-transform:uppercase}
+.footer-col h4{font-family:'Courier Prime',monospace;font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--amber);margin-bottom:1.4rem}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:0.7rem}
+.footer-links a{font-size:0.875rem;color:var(--muted);text-decoration:none;transition:color 0.2s;font-weight:300}
+.footer-links a:hover{color:var(--parchment)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-copy{font-family:'Courier Prime',monospace;font-size:0.68rem;color:var(--muted);letter-spacing:0.05em}
+.footer-tagline-b{font-size:0.78rem;color:var(--muted)}
+.footer-tagline-b span{color:var(--amber)}
+
+/* ── MOBILE NAV ── */
+.mobile-nav-overlay{display:none;position:fixed;inset:0;z-index:150;background:rgba(0,0,0,0.7);backdrop-filter:blur(4px)}
+.mobile-nav-overlay.open{display:block}
+.mobile-nav-panel{position:fixed;top:0;right:0;bottom:0;width:280px;background:var(--charcoal);z-index:160;padding:5rem 2.5rem 3rem;display:flex;flex-direction:column;gap:0.5rem;transform:translateX(100%);transition:transform 0.35s cubic-bezier(.4,0,.2,1);border-left:1px solid var(--border)}
+.mobile-nav-panel.open{transform:translateX(0)}
+.mobile-nav-panel a{font-size:1.5rem;font-family:'Cormorant Garamond',serif;color:var(--muted);text-decoration:none;padding:0.7rem 0;border-bottom:1px solid var(--border);transition:color 0.2s}
+.mobile-nav-panel a:hover{color:var(--amber)}
+.mobile-close{position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;color:var(--parchment);font-size:1.5rem;cursor:pointer}
+
+/* ── REVEAL ANIMATIONS ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+.reveal-delay-4{transition-delay:0.4s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  #about{grid-template-columns:1fr;gap:3rem}
+  .about-img-stack{height:400px}
+  .blog-layout{grid-template-columns:1fr}
+  .blog-sidebar{position:relative;top:auto;display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+  .found-bg{display:none}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gitem:nth-child(1){grid-column:span 2;grid-row:span 1}
+  .gitem:nth-child(4){grid-row:span 1}
+  .impact-nums{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  nav .nav-links{display:none}
+  .hamburger{display:flex}
+  #contact{grid-template-columns:1fr;gap:3rem}
+  .social-grid{grid-template-columns:1fr;max-width:100%}
+}
+@media(max-width:768px){
+  .hero-stats{display:none}
+  .stats-strip{grid-template-columns:repeat(2,1fr)}
+  .country-grid{grid-template-columns:1fr 1fr}
+  .blog-grid{grid-template-columns:1fr}
+  .blog-post.featured{grid-column:auto}
+  .blog-sidebar{grid-template-columns:1fr}
+  .found-initiatives{grid-template-columns:1fr}
+  .media-grid{grid-template-columns:1fr 1fr}
+  .testimonials-grid{grid-template-columns:1fr}
+  .sub-form{flex-direction:column}
+  .sub-form-input{border-right:1px solid var(--border);border-bottom:none}
+  .footer-grid{grid-template-columns:1fr}
+  .cf-row{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gitem:nth-child(1){grid-column:auto;grid-row:auto}
+}
+@media(max-width:500px){
+  .country-grid{grid-template-columns:1fr}
+  .media-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="loader-icon">🚴</div>
+  <div class="loader-text">Loading the journey…</div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Sudarshan <span>Sanchari</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#countries">Expeditions</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#foundation">Foundation</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#subscribe" class="nav-support">Subscribe</a></li>
+  </ul>
+  <div class="hamburger" id="hamburgerBtn" onclick="openMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav-overlay" id="mobileOverlay" onclick="closeMobileNav()"></div>
+<div class="mobile-nav-panel" id="mobilePanel">
+  <button class="mobile-close" onclick="closeMobileNav()">✕</button>
+  <a href="#about" onclick="closeMobileNav()">About</a>
+  <a href="#countries" onclick="closeMobileNav()">Expeditions</a>
+  <a href="#blog" onclick="closeMobileNav()">Blog</a>
+  <a href="#foundation" onclick="closeMobileNav()">Foundation</a>
+  <a href="#gallery" onclick="closeMobileNav()">Gallery</a>
+  <a href="#subscribe" onclick="closeMobileNav()">Subscribe</a>
+  <a href="#contact" onclick="closeMobileNav()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-overlay-left"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="hero-line"></span>Cycling Nomad · Storyteller · Changemaker</div>
+    <h1 class="hero-h1">
+      <strong>Every mile</strong>
+      tells a <em>story.</em><br>Every story<br>sparks change.
+    </h1>
+    <p class="hero-sub">A wanderer on wheels, a seeker of purpose, and a humble witness to the beauty and struggles of our world. From the quiet lanes of Karnataka to the highways that cross borders — 57,000 km of purpose.</p>
+    <div class="hero-actions">
+      <a href="#countries" class="btn-amber">↓ Explore the Journey</a>
+      <a href="#foundation" class="btn-outline">Support the Mission →</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div><div class="hstat-num">57K</div><div class="hstat-label">Km Cycled</div></div>
+    <div><div class="hstat-num">9</div><div class="hstat-label">Countries</div></div>
+    <div><div class="hstat-num">100+</div><div class="hstat-label">Schools</div></div>
+  </div>
+  <div class="hero-scroll"><span class="hero-scroll-arrow">↓</span> Scroll to explore</div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="strip-item"><div class="snum">57,000+</div><div class="slabel">Kilometres Cycled</div></div>
+  <div class="strip-item"><div class="snum">9</div><div class="slabel">Countries Explored</div></div>
+  <div class="strip-item"><div class="snum">100+</div><div class="slabel">Schools Visited</div></div>
+  <div class="strip-item"><div class="snum">4+</div><div class="slabel">Years on the Road</div></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-img-stack reveal">
+    <div class="aimg-main"></div>
+    <div class="aimg-float"></div>
+    <div class="aimg-badge">57K km · 9 Countries</div>
+  </div>
+  <div class="about-right">
+    <div class="section-label reveal">My Story</div>
+    <h2 class="section-h2 reveal reveal-delay-1">From rural Karnataka<br>to the <em>world's</em> roads</h2>
+    <div class="about-highlight reveal reveal-delay-2">"I grew up in a modest farming family. Financial pressure forced me to start working at 17. Those years taught me one truth: talent is everywhere, opportunity is not."</div>
+    <div class="about-body reveal reveal-delay-3">
+      <p>After completing 10th standard, I moved to Davangere for higher studies — working in catering, night security, SIM-card sales, and Aadhaar enrolment. Every job taught me something about the gap between those who have access to opportunity and those who don't.</p>
+      <p>What began as a solitary ride soon transformed into a mission to serve. Through thousands of kilometres, I shared moments with people from every walk of life — children who walk miles to school, elders with stories etched into their hands, communities yearning for hope.</p>
+      <p>Today, my path is guided by purpose — empowering underprivileged students, building schools, protecting the environment that sustains us all.</p>
+    </div>
+    <div class="timeline reveal reveal-delay-4">
+      <div class="tl-item">
+        <div class="tl-year">Early Years</div>
+        <div class="tl-title">Farming Family, Rural Karnataka</div>
+        <div class="tl-text">Grew up understanding hardship. Moved to Davangere at 17 to work and study.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">The Road Begins</div>
+        <div class="tl-title">India Solo Expedition</div>
+        <div class="tl-text">First solo cycling expedition across India — 15,000+ km. Met communities that changed everything.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">Crossing Borders</div>
+        <div class="tl-title">Nepal · SE Asia · Sri Lanka</div>
+        <div class="tl-text">Pedalled through 8 countries across South Asia and Southeast Asia. 57,000+ km total.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2024–Present</div>
+        <div class="tl-title">Foundation Registered</div>
+        <div class="tl-text">Sudarshan Sanchari Foundation launched. Trust Act Reg. No. 00099/2024-25. The mission continues.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTRY EXPLORER -->
+<section id="countries">
+  <div class="countries-header">
+    <div>
+      <div class="section-label reveal">Expeditions</div>
+      <h2 class="section-h2 reveal reveal-delay-1"><strong>9 Countries.</strong><br><em>Countless stories.</em></h2>
+    </div>
+    <p class="section-lead reveal reveal-delay-2" style="max-width:380px">Click a flag to explore blogs and memories from that country. Each border crossed brought not just a place — but a face, a story, a moment that stays.</p>
+  </div>
+  <div class="country-grid reveal">
+    <div class="country-card" data-country="india" onclick="filterByCountry('india',this)">
+      <div class="cc-count">15 POSTS</div>
+      <div class="cc-flag">🇮🇳</div>
+      <div class="cc-name">India</div>
+      <div class="cc-sub">Karnataka → Pan India · 15,000+ km</div>
+      <div class="cc-arrow">→</div>
+    </div>
+    <div class="country-card" data-country="nepal" onclick="filterByCountry('nepal',this)">
+      <div class="cc-count">8 POSTS</div>
+      <div class="cc-flag">🇳🇵</div>
+      <div class="cc-name">Nepal</div>
+      <div class="cc-sub">Himalayan Crossing</div>
+      <div class="cc-arrow">→</div>
+    </div>
+    <div class="country-card" data-country="vietnam" onclick="filterByCountry('vietnam',this)">
+      <div class="cc-count">6 POSTS</div>
+      <div class="cc-flag">🇻🇳</div>
+      <div class="cc-name">Vietnam</div>
+      <div class="cc-sub">Ho Chi Minh → Hanoi</div>
+      <div class="cc-arrow">→</div>
+    </div>
+    <div class="country-card" data-country="cambodia" onclick="filterByCountry('cambodia',this)">
+      <div class="cc-count">5 POSTS</div>
+      <div class="cc-flag">🇰🇭</div>
+      <div class="cc-name">Cambodia</div>
+      <div class="cc-sub">Angkor Wat & Beyond</div>
+      <div class="cc-arrow">→</div>
+    </div>
+    <div class="country-card" data-country="laos" onclick="filterByCountry('laos',this)">
+      <div class="cc-count">4 POSTS</div>
+      <div class="cc-flag">🇱🇦</div>
+      <div class="cc-name">Laos</div>
+      <div class="cc-sub">Slow Roads, Deep Forests</div>
+      <div class="cc-arrow">→</div>
+    </div>
+    <div class="country-card" data-country="thailand" onclick="filterByCountry('thailand',this)">
+      <div class="cc-count">5 POSTS</div>
+      <div class="cc-flag">🇹🇭</div>
+      <div class="cc-name">Thailand</div>
+      <div class="cc-sub">Bangkok to the Border</div>
+      <div class="cc-arrow">→</div>
+    </div>
+    <div class="country-card" data-country="malaysia" onclick="filterByCountry('malaysia',this)">
+      <div class="cc-count">3 POSTS</div>
+      <div class="cc-flag">🇲🇾</div>
+      <div class="cc-name">Malaysia</div>
+      <div class="cc-sub">Kuala Lumpur to Singapore</div>
+      <div class="cc-arrow">→</div>
+    </div>
+    <div class="country-card" data-country="singapore" onclick="filterByCountry('singapore',this)">
+      <div class="cc-count">3 POSTS</div>
+      <div class="cc-flag">🇸🇬</div>
+      <div class="cc-name">Singapore</div>
+      <div class="cc-sub">The Final Mile</div>
+      <div class="cc-arrow">→</div>
+    </div>
+    <div class="country-card" data-country="srilanka" onclick="filterByCountry('srilanka',this)">
+      <div class="cc-count">4 POSTS</div>
+      <div class="cc-flag">🇱🇰</div>
+      <div class="cc-name">Sri Lanka</div>
+      <div class="cc-sub">Island of Serendipity</div>
+      <div class="cc-arrow">→</div>
+    </div>
+    <div class="country-card country-all" onclick="filterByCountry('all',this)">
+      <div class="cc-flag">🌍</div>
+      <div class="cc-name">All Stories</div>
+      <div class="cc-sub">Show all posts</div>
+      <div class="cc-arrow">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="blog-header">
+    <div>
+      <div class="section-label reveal">Road Diaries</div>
+      <h2 class="section-h2 reveal reveal-delay-1">From the <em>Journal</em></h2>
+    </div>
+    <a href="#" class="btn-outline" style="color:var(--amber)">All Posts →</a>
+  </div>
+
+  <div id="blogActiveCountryBanner" style="display:none;margin-top:1.5rem;padding:0.8rem 1.5rem;background:rgba(212,136,14,0.1);border:1px solid rgba(212,136,14,0.3);font-family:'Courier Prime',monospace;font-size:0.72rem;letter-spacing:0.1em;color:var(--amber);display:flex;align-items:center;justify-content:space-between">
+    <span id="blogBannerText">Showing: All posts</span>
+    <span onclick="filterByCountry('all',null)" style="cursor:pointer;opacity:0.7;hover:opacity:1">✕ Clear filter</span>
+  </div>
+
+  <div class="blog-layout">
+    <!-- BLOG POSTS -->
+    <div>
+      <div class="blog-filter-tabs" id="blogTabs">
+        <div class="filter-tab active" onclick="filterByTab('all',this)">All Posts</div>
+        <div class="filter-tab" onclick="filterByTab('expedition',this)">Expedition</div>
+        <div class="filter-tab" onclick="filterByTab('foundation',this)">Foundation</div>
+        <div class="filter-tab" onclick="filterByTab('reflection',this)">Reflections</div>
+        <div class="filter-tab" onclick="filterByTab('daily',this)">Daily Log</div>
+      </div>
+      <div class="blog-grid" id="blogGrid">
+
+        <div class="blog-post featured" data-country="india" data-cat="expedition" data-date="2025-09-19">
+          <div class="bp-img" style="background-image:url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=900&q=85&fit=crop')">
+            <div class="bp-cat">🇮🇳 India · Expedition</div>
+          </div>
+          <div class="bp-body">
+            <div class="bp-title">From Bengaluru to Singapore: The Ride That Changed Everything</div>
+            <p class="bp-excerpt">I didn't know when I set off that morning that this ride would become a fundraiser, a mission, and the story I'd be telling for the rest of my life. Six countries, thousands of kilometres, and one profound realisation about what truly matters in this world.</p>
+            <div class="bp-meta"><span class="bp-date">19 Sept 2025</span><a href="#" class="bp-read">Read the full story →</a></div>
+          </div>
+        </div>
+
+        <div class="blog-post" data-country="nepal" data-cat="expedition" data-date="2025-05-10">
+          <div class="bp-img" style="background-image:url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600&q=80&fit=crop')">
+            <div class="bp-cat">🇳🇵 Nepal · Mountains</div>
+          </div>
+          <div class="bp-body">
+            <div class="bp-title">Himalayan Morning: First Miles into Nepal</div>
+            <p class="bp-excerpt">At 4,000 metres, the air is thin but the welcome is warm. A chai, a story, and a reminder of what community truly means.</p>
+            <div class="bp-meta"><span class="bp-date">10 May 2025</span><a href="#" class="bp-read">Read →</a></div>
+          </div>
+        </div>
+
+        <div class="blog-post" data-country="cambodia" data-cat="expedition" data-date="2025-01-20">
+          <div class="bp-img" style="background-image:url('https://images.unsplash.com/photo-1539491631730-4b8d5601a928?w=600&q=80&fit=crop')">
+            <div class="bp-cat">🇰🇭 Cambodia · Temples</div>
+          </div>
+          <div class="bp-body">
+            <div class="bp-title">Angkor Wat Before the Crowds</div>
+            <p class="bp-excerpt">I arrived before the tourists. In those quiet minutes, I understood why ancient civilisations built temples — not to impress, but to remember.</p>
+            <div class="bp-meta"><span class="bp-date">20 Jan 2025</span><a href="#" class="bp-read">Read →</a></div>
+          </div>
+        </div>
+
+        <div class="blog-post" data-country="india" data-cat="foundation" data-date="2025-08-01">
+          <div class="bp-img" style="background-image:url('https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&q=80&fit=crop')">
+            <div class="bp-cat">Foundation · Education</div>
+          </div>
+          <div class="bp-body">
+            <div class="bp-title">Why India Needs Its First Cycle Bank</div>
+            <p class="bp-excerpt">A child who can't reach school isn't lazy — they're defeated by distance. Here's how one bicycle changes an entire future.</p>
+            <div class="bp-meta"><span class="bp-date">1 Aug 2025</span><a href="#" class="bp-read">Read →</a></div>
+          </div>
+        </div>
+
+        <div class="blog-post" data-country="vietnam" data-cat="expedition" data-date="2025-03-08">
+          <div class="bp-img" style="background-image:url('https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=600&q=80&fit=crop')">
+            <div class="bp-cat">🇻🇳 Vietnam · Cities</div>
+          </div>
+          <div class="bp-body">
+            <div class="bp-title">Ho Chi Minh City at 5AM on a Bicycle</div>
+            <p class="bp-excerpt">The city breathes differently in the early hours. Street vendors, monks, motorbikes — a thousand stories before breakfast.</p>
+            <div class="bp-meta"><span class="bp-date">8 Mar 2025</span><a href="#" class="bp-read">Read →</a></div>
+          </div>
+        </div>
+
+        <div class="blog-post" data-country="india" data-cat="reflection" data-date="2025-09-05">
+          <div class="bp-img" style="background-image:url('https://images.unsplash.com/photo-1480497490787-505ec076689f?w=600&q=80&fit=crop')">
+            <div class="bp-cat">Reflection · Philosophy</div>
+          </div>
+          <div class="bp-body">
+            <div class="bp-title">What 57,000 Kilometres Taught Me About Belonging</div>
+            <p class="bp-excerpt">There's a particular silence on a long ride when you've gone three days without a real conversation. And then a stranger offers you tea.</p>
+            <div class="bp-meta"><span class="bp-date">5 Sept 2025</span><a href="#" class="bp-read">Read →</a></div>
+          </div>
+        </div>
+
+        <div class="blog-post" data-country="thailand" data-cat="expedition" data-date="2024-11-20">
+          <div class="bp-img" style="background-image:url('https://images.unsplash.com/photo-1528181304800-259b08848526?w=600&q=80&fit=crop')">
+            <div class="bp-cat">🇹🇭 Thailand · Culture</div>
+          </div>
+          <div class="bp-body">
+            <div class="bp-title">Bangkok's Hidden Canals by Bicycle</div>
+            <p class="bp-excerpt">The real Bangkok is not the skyline — it's the khlongs, the floating markets, and the grandmothers selling pad thai at 6am.</p>
+            <div class="bp-meta"><span class="bp-date">20 Nov 2024</span><a href="#" class="bp-read">Read →</a></div>
+          </div>
+        </div>
+
+        <div class="blog-post" data-country="singapore" data-cat="expedition" data-date="2024-09-19">
+          <div class="bp-img" style="background-image:url('https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=600&q=80&fit=crop')">
+            <div class="bp-cat">🇸🇬 Singapore · Final Mile</div>
+          </div>
+          <div class="bp-body">
+            <div class="bp-title">Reaching Singapore: The End That Was a Beginning</div>
+            <p class="bp-excerpt">The moment I rode into Singapore, I didn't feel relief. I felt responsibility. Everything the journey revealed — now had to become action.</p>
+            <div class="bp-meta"><span class="bp-date">19 Sept 2024</span><a href="#" class="bp-read">Read →</a></div>
+          </div>
+        </div>
+
+        <div class="blog-post" data-country="srilanka" data-cat="expedition" data-date="2024-07-04">
+          <div class="bp-img" style="background-image:url('https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=600&q=80&fit=crop')">
+            <div class="bp-cat">🇱🇰 Sri Lanka · Nature</div>
+          </div>
+          <div class="bp-body">
+            <div class="bp-title">Tea Estates and Monsoon Roads in Sri Lanka</div>
+            <p class="bp-excerpt">The pearl of the Indian Ocean — ancient temples, misty hills, and the kindest strangers I've ever met on any road.</p>
+            <div class="bp-meta"><span class="bp-date">4 Jul 2024</span><a href="#" class="bp-read">Read →</a></div>
+          </div>
+        </div>
+
+        <div class="blog-post" data-country="laos" data-cat="expedition" data-date="2024-12-15">
+          <div class="bp-img" style="background-image:url('https://images.unsplash.com/photo-1483683804023-6ccdb62f86ef?w=600&q=80&fit=crop')">
+            <div class="bp-cat">🇱🇦 Laos · Slow Travel</div>
+          </div>
+          <div class="bp-body">
+            <div class="bp-title">Slow Roads, Fast Hearts in Luang Prabang</div>
+            <p class="bp-excerpt">Laos doesn't try to impress you. It simply exists — ancient, unhurried, and utterly humbling. The monks, the Mekong, the silence.</p>
+            <div class="bp-meta"><span class="bp-date">15 Dec 2024</span><a href="#" class="bp-read">Read →</a></div>
+          </div>
+        </div>
+
+        <div class="blog-post" data-country="india" data-cat="daily" data-date="2026-03-07">
+          <div class="bp-img" style="background-image:url('https://images.unsplash.com/photo-1555708982-8645ec9ce3cc?w=600&q=80&fit=crop')">
+            <div class="bp-cat">🇮🇳 India · Daily Log</div>
+          </div>
+          <div class="bp-body">
+            <div class="bp-title">Day 217: The Village That Had Never Seen a Bicycle Tour</div>
+            <p class="bp-excerpt">They gathered around my loaded bicycle with wide eyes. The oldest woman touched the handlebars and said something I'll never forget.</p>
+            <div class="bp-meta"><span class="bp-date">7 Mar 2026</span><a href="#" class="bp-read">Read →</a></div>
+          </div>
+        </div>
+
+        <div class="blog-post" data-country="india" data-cat="foundation" data-date="2026-03-05">
+          <div class="bp-img" style="background-image:url('https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=600&q=80&fit=crop')">
+            <div class="bp-cat">Foundation · Update</div>
+          </div>
+          <div class="bp-body">
+            <div class="bp-title">Foundation Update: The School Construction Has Begun</div>
+            <p class="bp-excerpt">Bricks are being laid. Walls are rising. The dream of a smart classroom in rural Karnataka is finally becoming concrete reality.</p>
+            <div class="bp-meta"><span class="bp-date">5 Mar 2026</span><a href="#" class="bp-read">Read →</a></div>
+          </div>
+        </div>
+
+      </div>
+      <div style="text-align:center;margin-top:2.5rem">
+        <a href="#" class="btn-amber" style="display:inline-flex">Load More Stories</a>
+      </div>
+    </div>
+
+    <!-- BLOG SIDEBAR -->
+    <div class="blog-sidebar">
+      <!-- CALENDAR -->
+      <div class="sidebar-section">
+        <div class="sidebar-title">Browse by Date</div>
+        <div id="calendar">
+          <div class="cal-nav">
+            <button class="cal-btn" onclick="changeMonth(-1)">‹</button>
+            <div class="cal-month" id="calMonthLabel"></div>
+            <button class="cal-btn" onclick="changeMonth(1)">›</button>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+        <div id="calActiveDate" style="margin-top:0.8rem;font-family:'Courier Prime',monospace;font-size:0.65rem;color:var(--amber);letter-spacing:0.1em;min-height:1rem"></div>
+      </div>
+
+      <!-- SUBSCRIBE MINI -->
+      <div class="sidebar-section">
+        <div class="sidebar-title">Get Daily Updates</div>
+        <div class="subscribe-mini">
+          <p>New blog every day from the road. Subscribe to get stories delivered to your inbox.</p>
+          <div class="sub-input-row">
+            <input class="sub-input" type="email" placeholder="your@email.com">
+            <button class="sub-btn" onclick="handleSubSidebar(event)">Subscribe Free →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- POPULAR -->
+      <div class="sidebar-section">
+        <div class="sidebar-title">Popular Posts</div>
+        <div style="display:flex;flex-direction:column;gap:1rem">
+          <div style="display:flex;gap:0.8rem;align-items:start;cursor:pointer">
+            <div style="width:60px;height:50px;background-image:url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=200&q=60&fit=crop');background-size:cover;flex-shrink:0"></div>
+            <div><div style="font-size:0.82rem;color:var(--parchment);line-height:1.35;font-weight:500">Bengaluru to Singapore: The Full Story</div><div style="font-size:0.68rem;color:var(--muted);margin-top:0.2rem">Most Read · 2025</div></div>
+          </div>
+          <div style="display:flex;gap:0.8rem;align-items:start;cursor:pointer">
+            <div style="width:60px;height:50px;background-image:url('https://images.unsplash.com/photo-1509062522246-3755977927d7?w=200&q=60&fit=crop');background-size:cover;flex-shrink:0"></div>
+            <div><div style="font-size:0.82rem;color:var(--parchment);line-height:1.35;font-weight:500">Why India Needs Its First Cycle Bank</div><div style="font-size:0.68rem;color:var(--muted);margin-top:0.2rem">Foundation · 2025</div></div>
+          </div>
+          <div style="display:flex;gap:0.8rem;align-items:start;cursor:pointer">
+            <div style="width:60px;height:50px;background-image:url('https://images.unsplash.com/photo-1539491631730-4b8d5601a928?w=200&q=60&fit=crop');background-size:cover;flex-shrink:0"></div>
+            <div><div style="font-size:0.82rem;color:var(--parchment);line-height:1.35;font-weight:500">Angkor Wat Before the Crowds</div><div style="font-size:0.68rem;color:var(--muted);margin-top:0.2rem">Cambodia · 2025</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDATION -->
+<section id="foundation">
+  <div class="found-bg"></div>
+  <div class="found-content">
+    <div class="section-label reveal">The NGO</div>
+    <h2 class="section-h2 reveal reveal-delay-1">Sudarshan Sanchari<br><em>Foundation</em></h2>
+    <p class="section-lead reveal reveal-delay-2" style="margin-top:1rem">Born not in a boardroom, but on the dusty roads of distant villages — where children walk miles to school and forgotten communities wait for a voice.</p>
+    <div class="found-initiatives reveal reveal-delay-3">
+      <div class="fi">
+        <div class="fi-icon">🚲</div>
+        <div class="fi-title">India's First Cycle Bank</div>
+        <div class="fi-text">Every student gets a high-quality bicycle for daily commute, returned and refurbished for future generations — reducing dropout rates and absenteeism in rural Karnataka.</div>
+      </div>
+      <div class="fi">
+        <div class="fi-icon">🏫</div>
+        <div class="fi-title">Smart School Infrastructure</div>
+        <div class="fi-text">Building modern, sustainable schools with smart classrooms, libraries, and proper facilities — creating a replicable model for rural transformation.</div>
+      </div>
+      <div class="fi">
+        <div class="fi-icon">📚</div>
+        <div class="fi-title">School Essentials Program</div>
+        <div class="fi-text">Providing bags, notebooks, and learning materials to remove immediate barriers — supporting students from farming and daily-wage families.</div>
+      </div>
+      <div class="fi">
+        <div class="fi-icon">👩‍🏫</div>
+        <div class="fi-title">Volunteer Teaching</div>
+        <div class="fi-text">Teaching 8th–10th students in Physical Education, Maths, Social Science, and English. Join our content team for photography, writing, and design.</div>
+      </div>
+    </div>
+    <div class="found-mission reveal">
+      <p>The mission is depth over breadth — instead of handing one notebook to 10,000 students, we take full responsibility for a small group of children in critical need, ensuring they attend daily, progress confidently, and secure admissions to good colleges.</p>
+    </div>
+    <div class="found-cta reveal">
+      <a href="https://sudarshansancharifoundation.org" target="_blank" class="btn-amber">Visit Foundation Site</a>
+      <a href="#contact" class="btn-outline" style="color:var(--parchment)">Volunteer with Us →</a>
+    </div>
+    <div class="trust-reg reveal">Reg. No. 00099/2024-25 · Karnataka Trust Act · Education is not a privilege — it's a right.</div>
+  </div>
+  <div class="impact-nums reveal">
+    <div class="in-item"><div class="in-num">100+</div><div class="in-label">Schools Visited</div></div>
+    <div class="in-item"><div class="in-num">57K</div><div class="in-label">Km of Awareness</div></div>
+    <div class="in-item"><div class="in-num">2024</div><div class="in-label">Foundation Registered</div></div>
+    <div class="in-item"><div class="in-num">∞</div><div class="in-label">Children Who Deserve Better</div></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-header reveal">
+    <div>
+      <div class="section-label">Visual Journey</div>
+      <h2 class="section-h2">From the <em>Road</em></h2>
+    </div>
+    <a href="#" class="btn-outline" style="color:var(--amber)">Full Gallery →</a>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gitem">
+      <img class="gimg" src="https://images.unsplash.com/photo-1502904550040-7534597429ae?w=800&q=85&fit=crop" alt="Cycling expedition">
+      <div class="goverlay"><span class="goverlay-icon">+</span></div>
+      <div class="g-caption"><div class="g-caption-text">🇮🇳 Karnataka Backroads</div></div>
+    </div>
+    <div class="gitem">
+      <img class="gimg" src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=500&q=80&fit=crop" alt="Nepal mountains">
+      <div class="goverlay"><span class="goverlay-icon">+</span></div>
+      <div class="g-caption"><div class="g-caption-text">🇳🇵 Himalayan Passes</div></div>
+    </div>
+    <div class="gitem">
+      <img class="gimg" src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=500&q=80&fit=crop" alt="Vietnam">
+      <div class="goverlay"><span class="goverlay-icon">+</span></div>
+      <div class="g-caption"><div class="g-caption-text">🇻🇳 Mekong Delta</div></div>
+    </div>
+    <div class="gitem">
+      <img class="gimg" src="https://images.unsplash.com/photo-1539491631730-4b8d5601a928?w=500&q=80&fit=crop" alt="Cambodia">
+      <div class="goverlay"><span class="goverlay-icon">+</span></div>
+      <div class="g-caption"><div class="g-caption-text">🇰🇭 Angkor Wat</div></div>
+    </div>
+    <div class="gitem">
+      <img class="gimg" src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=500&q=80&fit=crop" alt="Education">
+      <div class="goverlay"><span class="goverlay-icon">+</span></div>
+      <div class="g-caption"><div class="g-caption-text">🏫 Rural Schools</div></div>
+    </div>
+    <div class="gitem">
+      <img class="gimg" src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=500&q=80&fit=crop" alt="Singapore">
+      <div class="goverlay"><span class="goverlay-icon">+</span></div>
+      <div class="g-caption"><div class="g-caption-text">🇸🇬 Singapore — The Final Mile</div></div>
+    </div>
+    <div class="gitem">
+      <img class="gimg" src="https://images.unsplash.com/photo-1483683804023-6ccdb62f86ef?w=500&q=80&fit=crop" alt="Laos">
+      <div class="goverlay"><span class="goverlay-icon">+</span></div>
+      <div class="g-caption"><div class="g-caption-text">🇱🇦 Mekong at Dusk, Laos</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- YOUTUBE -->
+<section id="media">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem">
+    <div>
+      <div class="section-label reveal">YouTube Channel</div>
+      <h2 class="section-h2 reveal reveal-delay-1">Watch the <em>Journey</em></h2>
+      <p class="section-lead reveal reveal-delay-2" style="margin-top:0.8rem">Raw, real stories from the road. Subscribe to the channel for full expedition videos.</p>
+    </div>
+    <a href="https://youtube.com" target="_blank" class="btn-outline reveal" style="color:var(--amber)">Visit Channel →</a>
+  </div>
+  <div class="media-grid reveal">
+    <div class="vid-card">
+      <div class="vid-thumb"><img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=500&q=70&fit=crop" alt="video"><div class="vid-play"><div class="play-circle">▶</div></div></div>
+      <div class="vid-body"><div class="vid-ep">Episode 01 · India</div><div class="vid-title">Day 1: Bengaluru to the Border — The Journey Begins</div></div>
+    </div>
+    <div class="vid-card">
+      <div class="vid-thumb"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=500&q=70&fit=crop" alt="video"><div class="vid-play"><div class="play-circle">▶</div></div></div>
+      <div class="vid-body"><div class="vid-ep">Documentary · Foundation</div><div class="vid-title">Inside India's First Cycle Bank — How We're Changing Rural Education</div></div>
+    </div>
+    <div class="vid-card">
+      <div class="vid-thumb"><img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=500&q=70&fit=crop" alt="video"><div class="vid-play"><div class="play-circle">▶</div></div></div>
+      <div class="vid-body"><div class="vid-ep">Episode 14 · Vietnam</div><div class="vid-title">Crossing into Vietnam: Culture Shock & Road Revelations</div></div>
+    </div>
+    <div class="vid-card">
+      <div class="vid-thumb"><img src="https://images.unsplash.com/photo-1539491631730-4b8d5601a928?w=500&q=70&fit=crop" alt="video"><div class="vid-play"><div class="play-circle">▶</div></div></div>
+      <div class="vid-body"><div class="vid-ep">Episode 19 · Cambodia</div><div class="vid-title">Angkor Wat at Dawn: The Silence That Stays</div></div>
+    </div>
+    <div class="vid-card">
+      <div class="vid-thumb"><img src="https://images.unsplash.com/photo-1555708982-8645ec9ce3cc?w=500&q=70&fit=crop" alt="video"><div class="vid-play"><div class="play-circle">▶</div></div></div>
+      <div class="vid-body"><div class="vid-ep">Story · Rural India</div><div class="vid-title">The Children Who Walk 10km to School Every Day</div></div>
+    </div>
+    <div class="vid-card">
+      <div class="vid-thumb"><img src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=500&q=70&fit=crop" alt="video"><div class="vid-play"><div class="play-circle">▶</div></div></div>
+      <div class="vid-body"><div class="vid-ep">Finale · Singapore</div><div class="vid-title">Reaching Singapore: 6 Countries, 1 Mission Accomplished</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label reveal">What People Say</div>
+  <h2 class="section-h2 reveal reveal-delay-1">Voices from the <em>Community</em></h2>
+  <div class="testimonials-grid reveal">
+    <div class="tcard">
+      <div class="tcard-text">I've been a fan of Sudarshan Sanchari for a while now. I'm really proud of his dedication and commitment to his cause over the years. I'd love to support him in any way I can.</div>
+      <div class="tcard-author"><div class="tcard-avatar">Y</div><div><div class="tcard-name">Yathish Ponnappa</div><div class="tcard-loc">Coorg, Karnataka · Video Editor & Supporter</div></div></div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-text">I supported this project because I'm from a rural background. I know how hard it is for rural students to get quality education and good infrastructure. This is the change we need.</div>
+      <div class="tcard-author"><div class="tcard-avatar">A</div><div><div class="tcard-name">Anonymous Donor</div><div class="tcard-loc">Rural Karnataka · Foundation Supporter</div></div></div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-text">Every kilometre he cycles is not just a physical journey — it's a message to every child that someone cares. The Foundation's cycle bank is a genuinely transformative idea.</div>
+      <div class="tcard-author"><div class="tcard-avatar">S</div><div><div class="tcard-name">Community Member</div><div class="tcard-loc">Karnataka · Volunteer</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBSCRIBE -->
+<section id="subscribe">
+  <div class="sub-inner">
+    <div class="section-label">Never Miss a Story</div>
+    <h2 class="section-h2" style="margin-bottom:1rem">Subscribe to the <em>Journey</em></h2>
+    <p class="section-lead" style="margin:0 auto;max-width:480px;text-align:center">A new blog post every single day from the road. Raw, real, unfiltered — stories from villages, mountains, highways, and classrooms that will stay with you.</p>
+    <form class="sub-form" onsubmit="handleSubscribe(event)">
+      <input class="sub-form-input" type="email" placeholder="Enter your email address" required id="subEmailMain">
+      <button class="sub-form-btn" type="submit">Subscribe Free</button>
+    </form>
+    <div class="sub-perks">
+      <div class="sub-perk"><span class="sub-perk-icon">✓</span> Daily road stories</div>
+      <div class="sub-perk"><span class="sub-perk-icon">✓</span> Foundation updates</div>
+      <div class="sub-perk"><span class="sub-perk-icon">✓</span> Exclusive behind-the-scenes</div>
+      <div class="sub-perk"><span class="sub-perk-icon">✓</span> No spam, ever</div>
+    </div>
+    <div id="subSuccess" style="display:none;margin-top:1.5rem;padding:1rem;background:rgba(212,136,14,0.1);border:1px solid rgba(212,136,14,0.3);font-family:'Courier Prime',monospace;font-size:0.78rem;color:var(--amber);letter-spacing:0.08em">
+      ✓ You're on the list! First story arriving soon.
+    </div>
+  </div>
+</section>
+
+<!-- CONNECT -->
+<section id="connect" style="padding:6rem 5%;background:var(--ink)">
+  <div class="section-label reveal">Follow the Journey</div>
+  <h2 class="section-h2 reveal reveal-delay-1">Join <em>300K+</em> on Social</h2>
+  <div class="social-grid reveal" style="margin-top:2.5rem">
+    <a href="https://instagram.com/sudarshan_sanchari" target="_blank" class="scard scard-insta">
+      <div class="scard-icon">📸</div>
+      <div><div class="scard-name">Instagram</div><div class="scard-handle">@sudarshan_sanchari</div></div>
+      <div class="scard-count"><div class="scard-num">158K</div><div class="scard-clabel">Followers</div></div>
+    </a>
+    <a href="https://facebook.com/sudarshansanchari" target="_blank" class="scard scard-fb">
+      <div class="scard-icon">👍</div>
+      <div><div class="scard-name">Facebook</div><div class="scard-handle">Sudarshan Sanchari</div></div>
+      <div class="scard-count"><div class="scard-num">146K</div><div class="scard-clabel">Followers</div></div>
+    </a>
+    <a href="https://youtube.com" target="_blank" class="scard scard-yt">
+      <div class="scard-icon">▶️</div>
+      <div><div class="scard-name">YouTube</div><div class="scard-handle">Sudarshan Sanchari</div></div>
+      <div class="scard-count"><div class="scard-num">🎬</div><div class="scard-clabel">Videos</div></div>
+    </a>
+    <a href="https://x.com/sudarshan_d_t" target="_blank" class="scard scard-tw">
+      <div class="scard-icon">𝕏</div>
+      <div><div class="scard-name">Twitter / X</div><div class="scard-handle">@sudarshan_d_t</div></div>
+      <div class="scard-count"><div class="scard-num">→</div><div class="scard-clabel">Follow</div></div>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-left">
+    <div class="section-label reveal">Get in Touch</div>
+    <h2 class="section-h2 reveal reveal-delay-1">Let's <em>Connect</em></h2>
+    <p class="section-lead reveal reveal-delay-2" style="margin-top:1rem">For paid promotions, brand collaborations, media features, volunteering with the foundation, or simply to share your own road story.</p>
+    <div class="contact-info-list reveal reveal-delay-3">
+      <div class="ci">
+        <div class="ci-icon">✉️</div>
+        <div><div class="ci-label">Email</div><div class="ci-value">sudarshansanchari@gmail.com</div></div>
+      </div>
+      <div class="ci">
+        <div class="ci-icon">📍</div>
+        <div><div class="ci-label">Currently</div><div class="ci-value">Karnataka, India 🇮🇳 — and wherever the road leads</div></div>
+      </div>
+      <div class="ci">
+        <div class="ci-icon">🤝</div>
+        <div><div class="ci-label">Foundation</div><div class="ci-value">sudarshansancharifoundation.org</div></div>
+      </div>
+      <div class="ci">
+        <div class="ci-icon">🚲</div>
+        <div><div class="ci-label">Total Distance</div><div class="ci-value">57,000+ km · 9 Countries · 4+ Years</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-right reveal">
+    <div class="section-label">Send a Message</div>
+    <div class="contact-form">
+      <div class="cf-row">
+        <div class="cf-group"><label class="cf-label">Name</label><input class="cf-input" type="text" placeholder="Your name"></div>
+        <div class="cf-group"><label class="cf-label">Email</label><input class="cf-input" type="email" placeholder="your@email.com"></div>
+      </div>
+      <div class="cf-group"><label class="cf-label">Subject</label><input class="cf-input" type="text" placeholder="Collaboration / Volunteering / General"></div>
+      <div class="cf-group"><label class="cf-label">Message</label><textarea class="cf-textarea" placeholder="Tell me your story, or what you'd like to build together..."></textarea></div>
+      <button class="cf-submit" onclick="handleContact(event)">Send Message →</button>
+      <div id="contactSuccess" style="display:none;padding:0.8rem;background:rgba(212,136,14,0.1);border:1px solid rgba(212,136,14,0.3);font-family:'Courier Prime',monospace;font-size:0.72rem;color:var(--amber)">✓ Message sent! I'll reply soon.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">Sudarshan <span>Sanchari</span></div>
+      <p class="footer-tagline">A wanderer on wheels, a seeker of purpose, and a humble witness to the beauty and struggles of our world. Every mile tells a story. Every story sparks change.</p>
+      <div class="footer-trust">
+        <span class="trust-badge">🇮🇳 India</span>
+        <span class="trust-badge">Foundation Reg. 00099/2024-25</span>
+        <span class="trust-badge">57,000+ KM</span>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul class="footer-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#countries">Expeditions</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#media">Videos</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Foundation</h4>
+      <ul class="footer-links">
+        <li><a href="#foundation">Our Mission</a></li>
+        <li><a href="#foundation">Cycle Bank</a></li>
+        <li><a href="#foundation">Smart Schools</a></li>
+        <li><a href="#foundation">Volunteer</a></li>
+        <li><a href="https://sudarshansancharifoundation.org" target="_blank">Foundation Site</a></li>
+        <li><a href="#contact">Donate</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Follow</h4>
+      <ul class="footer-links">
+        <li><a href="https://instagram.com/sudarshan_sanchari" target="_blank">Instagram · 158K</a></li>
+        <li><a href="https://facebook.com/sudarshansanchari" target="_blank">Facebook · 146K</a></li>
+        <li><a href="https://x.com/sudarshan_d_t" target="_blank">Twitter / X</a></li>
+        <li><a href="https://youtube.com" target="_blank">YouTube</a></li>
+        <li><a href="mailto:sudarshansanchari@gmail.com">Email</a></li>
+        <li><a href="#subscribe">Newsletter</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Sudarshan Sanchari · All rights reserved · sudarshansanchari.com</div>
+    <div class="footer-tagline-b">Built with <span>❤</span> and 57,000 kilometres of purpose</div>
+  </div>
+</footer>
+
+<script>
+// ── LOADER ──
+window.addEventListener('load',()=>{
+  setTimeout(()=>{document.getElementById('loader').classList.add('hidden')},1200);
+});
+
+// ── CUSTOM CURSOR ──
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+document.addEventListener('mousemove',e=>{
+  cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+  setTimeout(()=>{ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px'},80);
+});
+document.querySelectorAll('a,button,.country-card,.blog-post,.vid-card,.gitem,.cal-day.has-post').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='20px';cur.style.height='20px';ring.style.width='50px';ring.style.height='50px'});
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';ring.style.width='36px';ring.style.height='36px'});
+});
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60);
+});
+
+// ── MOBILE NAV ──
+function openMobileNav(){document.getElementById('mobileOverlay').classList.add('open');document.getElementById('mobilePanel').classList.add('open')}
+function closeMobileNav(){document.getElementById('mobileOverlay').classList.remove('open');document.getElementById('mobilePanel').classList.remove('open')}
+
+// ── SCROLL REVEAL ──
+const revealObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}});
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>revealObs.observe(el));
+
+// ── BLOG DATA (dates for calendar) ──
+const blogDates={
+  '2026-03-07':'india','2026-03-05':'india','2026-03-03':'india',
+  '2026-03-01':'india','2026-02-28':'india','2026-02-25':'india',
+  '2025-09-19':'india','2025-09-17':'india','2025-09-15':'india',
+  '2025-09-10':'india','2025-09-05':'india','2025-09-01':'india',
+  '2025-08-20':'india','2025-08-15':'india','2025-08-01':'india',
+  '2025-07-15':'india','2025-07-04':'india',
+  '2025-06-10':'india','2025-06-01':'india',
+  '2025-05-10':'nepal','2025-04-22':'nepal','2025-04-10':'nepal','2025-03-25':'nepal',
+  '2025-03-08':'vietnam','2025-02-14':'vietnam','2025-02-01':'vietnam',
+  '2025-01-25':'cambodia','2025-01-20':'cambodia','2025-01-10':'cambodia',
+  '2024-12-15':'laos','2024-12-01':'laos',
+  '2024-11-20':'thailand','2024-11-10':'thailand','2024-11-01':'thailand',
+  '2024-10-08':'malaysia','2024-10-01':'malaysia',
+  '2024-09-19':'singapore','2024-09-10':'singapore',
+  '2024-07-04':'srilanka','2024-07-01':'srilanka','2024-06-20':'srilanka'
+};
+
+// ── CALENDAR ──
+let calYear=2026,calMonth=2; // March 2026 (0-indexed)
+function renderCalendar(){
+  const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('calMonthLabel').textContent=months[calMonth]+' '+calYear;
+  const grid=document.getElementById('calGrid');
+  grid.innerHTML='';
+  ['S','M','T','W','T','F','S'].forEach(d=>{
+    const el=document.createElement('div');el.className='cal-day-label';el.textContent=d;grid.appendChild(el);
+  });
+  const first=new Date(calYear,calMonth,1).getDay();
+  const days=new Date(calYear,calMonth+1,0).getDate();
+  const today=new Date();
+  for(let i=0;i<first;i++){const el=document.createElement('div');el.className='cal-day empty';el.textContent='·';grid.appendChild(el)}
+  for(let d=1;d<=days;d++){
+    const el=document.createElement('div');el.className='cal-day';
+    el.textContent=d;
+    const dateStr=calYear+'-'+String(calMonth+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+    if(blogDates[dateStr]){
+      el.classList.add('has-post');
+      el.title='Click to filter posts from this date';
+      el.onclick=()=>filterByDate(dateStr,el);
+    }
+    if(today.getFullYear()===calYear&&today.getMonth()===calMonth&&today.getDate()===d){el.classList.add('today')}
+    grid.appendChild(el);
+  }
+}
+function changeMonth(dir){
+  calMonth+=dir;if(calMonth>11){calMonth=0;calYear++}if(calMonth<0){calMonth=11;calYear--}
+  renderCalendar();
+  document.querySelectorAll('.cal-day').forEach(el=>el.classList.remove('active-date'));
+  document.getElementById('calActiveDate').textContent='';
+}
+function filterByDate(dateStr,el){
+  document.querySelectorAll('.cal-day').forEach(d=>d.classList.remove('active-date'));
+  el.classList.add('active-date');
+  const country=blogDates[dateStr];
+  const posts=document.querySelectorAll('.blog-post');
+  let found=0;
+  posts.forEach(p=>{
+    const pd=p.getAttribute('data-date');
+    if(pd===dateStr){p.classList.remove('hidden');found++}else{p.classList.add('hidden')}
+  });
+  const label=dateStr.split('-').reverse().join(' / ');
+  document.getElementById('calActiveDate').textContent=found>0?`Showing ${found} post(s) from ${label}`:`No posts on ${label}`;
+  document.getElementById('blogActiveCountryBanner').style.display='flex';
+  document.getElementById('blogBannerText').textContent=`Posts from: ${label}`;
+  document.getElementById('blog').scrollIntoView({behavior:'smooth',block:'start'});
+}
+renderCalendar();
+
+// ── COUNTRY FILTER ──
+let activeCountry='all';
+function filterByCountry(country,card){
+  activeCountry=country;
+  document.querySelectorAll('.country-card').forEach(c=>c.classList.remove('active'));
+  if(card)card.classList.add('active');
+  // Clear date filter
+  document.querySelectorAll('.cal-day').forEach(d=>d.classList.remove('active-date'));
+  document.getElementById('calActiveDate').textContent='';
+  const posts=document.querySelectorAll('.blog-post');
+  const banner=document.getElementById('blogActiveCountryBanner');
+  if(country==='all'){
+    posts.forEach(p=>p.classList.remove('hidden'));
+    banner.style.display='none';
+  }else{
+    let found=0;
+    posts.forEach(p=>{
+      const pc=p.getAttribute('data-country');
+      if(pc===country){p.classList.remove('hidden');found++}else{p.classList.add('hidden')}
+    });
+    banner.style.display='flex';
+    const names={india:'🇮🇳 India',nepal:'🇳🇵 Nepal',vietnam:'🇻🇳 Vietnam',cambodia:'🇰🇭 Cambodia',laos:'🇱🇦 Laos',thailand:'🇹🇭 Thailand',malaysia:'🇲🇾 Malaysia',singapore:'🇸🇬 Singapore',srilanka:'🇱🇰 Sri Lanka'};
+    document.getElementById('blogBannerText').textContent=`Showing ${found} posts from: ${names[country]||country}`;
+  }
+  document.getElementById('blog').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ── BLOG TAB FILTER ──
+function filterByTab(cat,tabEl){
+  document.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('active'));
+  tabEl.classList.add('active');
+  const posts=document.querySelectorAll('.blog-post');
+  if(cat==='all'){posts.forEach(p=>p.classList.remove('hidden'))}
+  else{posts.forEach(p=>{const pc=p.getAttribute('data-cat');if(pc===cat||pc===cat+'ion'){p.classList.remove('hidden')}else{p.classList.add('hidden')}})}
+}
+
+// ── SUBSCRIBE ──
+function handleSubscribe(e){
+  e.preventDefault();
+  const email=document.getElementById('subEmailMain').value;
+  if(email){
+    document.getElementById('subSuccess').style.display='block';
+    document.getElementById('subEmailMain').value='';
+    document.getElementById('subEmailMain').placeholder='You\'re subscribed! ✓';
+  }
+}
+function handleSubSidebar(e){
+  e.preventDefault();
+  const btn=e.target;btn.textContent='Subscribed! ✓';btn.style.background='#5A6B30';
+  setTimeout(()=>{btn.textContent='Subscribe Free →';btn.style.background=''},3000);
+}
+
+// ── CONTACT ──
+function handleContact(e){
+  e.preventDefault();
+  document.getElementById('contactSuccess').style.display='block';
+  setTimeout(()=>{document.getElementById('contactSuccess').style.display='none'},4000);
+}
+</script>
+</body>
+</html>
